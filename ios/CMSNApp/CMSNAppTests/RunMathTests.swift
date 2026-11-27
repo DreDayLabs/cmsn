@@ -219,11 +219,6 @@ final class RunMathTests: XCTestCase {
         XCTAssertNil(HeartRateService.beatsPerMinute(from: Data([0x00])))
     }
 
-    func testRunClubSlotStaysClosed() {
-        XCTAssertEqual(RunClubNavigationSlot.phase, 2)
-        XCTAssertFalse(RunClubNavigationSlot.isPresented)
-    }
-
     private func assertGray(_ hex: UInt32) {
         let red = (hex >> 16) & 0xFF
         let green = (hex >> 8) & 0xFF

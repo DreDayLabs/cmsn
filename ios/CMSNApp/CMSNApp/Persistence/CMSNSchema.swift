@@ -56,7 +56,7 @@ enum CMSNSchemaV3: VersionedSchema {
 }
 
 /// V4: running. Adds Run, RunSplit, RunRoute, RunShoe, RunSettings, and
-/// the empty Phase 2 club models. All new tables — nothing on Athlete or
+/// the club models (`RunClubModels.swift`). All new tables — nothing on Athlete or
 /// the earlier models changes — so the stage is lightweight.
 enum CMSNSchemaV4: VersionedSchema {
     static var versionIdentifier: Schema.Version = Schema.Version(4, 0, 0)
@@ -137,15 +137,20 @@ enum StoreQuarantineError: Error, Equatable, LocalizedError {
 
 enum CMSNModelContainerFactory {
     /// Passed by `CMSNScreenSmokeTests` so a simulator that already finished
-    /// onboarding still opens on the welcome CTA. Production launches never
-    /// set this. Matching string lives in the UI test; the two targets do
-    /// not share a module.
+    /// onboarding still opens on the welcome CTA. Debug builds only: a
+    /// Release build ignores it. Matching string lives in the UI test; the
+    /// two targets do not share a module.
     static let resetFirstRunArgument = "-CMSNResetFirstRun"
 
     static func shouldResetPersistentStore(
         arguments: [String] = ProcessInfo.processInfo.arguments
     ) -> Bool {
-        arguments.contains(resetFirstRunArgument)
+        #if DEBUG
+        return arguments.contains(resetFirstRunArgument)
+        #else
+        _ = arguments
+        return false
+        #endif
     }
 
     /// Deletes the store and its SQLite sidecars. Used only for the

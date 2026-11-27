@@ -67,7 +67,6 @@
 		55EDF027CE2E296AA1BCC7B1 /* ConfettiBurst.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C41CC8AED3EF58621B7AAA2 /* ConfettiBurst.swift */; };
 		57A620E4815E07A92031414F /* CMSNSpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 498FF17B28CBB99CBDECB10B /* CMSNSpacing.swift */; };
 		58C4121E7D51F3C192085E18 /* TrainingDayAdjustment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B026004603F988EBF340893 /* TrainingDayAdjustment.swift */; };
-		5909C93A780B2C0CC2ED1BB5 /* ApparelFeedbackView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A1E746DABDE20E1C219FCFB /* ApparelFeedbackView.swift */; };
 		59F1C10D0ABB2A9A57068D71 /* WeightEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CCC747F43868DAD245B85A2 /* WeightEntry.swift */; };
 		5C7A0422E73BCFA7A2387B6B /* OneRepMaxEstimatorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35573510AE76EFB0D047CA31 /* OneRepMaxEstimatorTests.swift */; };
 		5EC0B7C28BFF43602F5B6BF9 /* EducationLibrary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 611A71F4F1624ABD51A76AF2 /* EducationLibrary.swift */; };
@@ -233,7 +232,6 @@
 		458A44AA45550057C37A7DC6 /* WorkoutPlanConfirmView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutPlanConfirmView.swift; sourceTree = "<group>"; };
 		4769EEE3A665ED3B9E1818D7 /* ExerciseCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExerciseCardView.swift; sourceTree = "<group>"; };
 		498FF17B28CBB99CBDECB10B /* CMSNSpacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CMSNSpacing.swift; sourceTree = "<group>"; };
-		4A1E746DABDE20E1C219FCFB /* ApparelFeedbackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApparelFeedbackView.swift; sourceTree = "<group>"; };
 		4C30E8781C78D4D9456683ED /* RunShareCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunShareCard.swift; sourceTree = "<group>"; };
 		4E33DCA6CB853F9D5BC84988 /* TrainingProfileStepView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrainingProfileStepView.swift; sourceTree = "<group>"; };
 		51CD4DCEB8D8DA427B679442 /* WeightLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeightLogView.swift; sourceTree = "<group>"; };
@@ -620,7 +618,6 @@
 		B76EAE7F2A50B9F88C9F8E84 /* Features */ = {
 			isa = PBXGroup;
 			children = (
-				D2EB65C06CACE8E7D826D2CB /* Apparel */,
 				A02082E149F5725956D67B4A /* Education */,
 				143A380B242591A6096064E8 /* Nutrition */,
 				7E6DE5FAAFD5F884B8B517C9 /* Onboarding */,
@@ -672,14 +669,6 @@
 				FC409D94ED244DA2AC6D5BE7 /* ReturnStateView.swift */,
 			);
 			path = Recover;
-			sourceTree = "<group>";
-		};
-		D2EB65C06CACE8E7D826D2CB /* Apparel */ = {
-			isa = PBXGroup;
-			children = (
-				4A1E746DABDE20E1C219FCFB /* ApparelFeedbackView.swift */,
-			);
-			path = Apparel;
 			sourceTree = "<group>";
 		};
 		D78E2B3C3959AB4EFAA54236 /* Shared */ = {
@@ -929,7 +918,6 @@
 				C97E216B03BCE4F4C927F6BF /* AccountDataService.swift in Sources */,
 				47629BB47678FCD8B7E24912 /* AppState.swift in Sources */,
 				15FE0821B5213BC21EE5AB7F /* ApparelFeedback.swift in Sources */,
-				5909C93A780B2C0CC2ED1BB5 /* ApparelFeedbackView.swift in Sources */,
 				13E9A37688BFC27FA65BBB2D /* Article.swift in Sources */,
 				BE8BDE3F7659F5AD3D804413 /* Athlete.swift in Sources */,
 				905B3610F8912F2A27D1A484 /* AutoPauseMachine.swift in Sources */,

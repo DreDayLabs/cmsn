@@ -4,7 +4,6 @@ import SwiftUI
 /// navigation). Run is recorded running. Nutrition and Score are their own
 /// tabs because they're checked independently of a workout. Library is the
 /// education shelf. Settings holds the profile, data rights, and legal pages.
-/// Run Club is not a tab — see `RunClubNavigationSlot`.
 ///
 /// Icons follow the approved v01 tab bar: a calendar for Today, a grid
 /// for Nutrition, a diamond for Score, a book for the library, and lines

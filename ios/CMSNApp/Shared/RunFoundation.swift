@@ -740,11 +740,3 @@ enum RunMath {
         return previous.elapsedSeconds + fraction * (current.elapsedSeconds - previous.elapsedSeconds)
     }
 }
-
-/// Phase 2 navigation is reserved in the type system and is not installed
-/// as a tab, a link, or a button. `isPresented` stays false so a test can
-/// lock that.
-enum RunClubNavigationSlot {
-    static let phase = 2
-    static let isPresented = false
-}

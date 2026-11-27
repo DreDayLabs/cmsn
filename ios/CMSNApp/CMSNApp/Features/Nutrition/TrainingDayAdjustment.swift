@@ -93,10 +93,10 @@ struct TrainingCitation: Equatable, Identifiable {
 /// plain-language reason.
 ///
 /// Double counting: `MacroTargetCalculator`'s 1.375 / 1.55 / 1.725 bands
-/// already fold a week of training into every day, and they are uncited.
-/// This type does not start from those bands. It starts from the
-/// non-exercise baseline (Mifflin–St Jeor × PLACEHOLDER 1.2) and adds
-/// session energy on top. Rest days therefore stay on that baseline.
+/// already fold a week of training into every day. This type does not
+/// start from those bands. It starts from the non-exercise baseline
+/// (Mifflin–St Jeor × the sedentary factor 1.2) and adds session energy
+/// on top. Rest days therefore stay on that baseline.
 ///
 /// Session energy is NET METs × kg × hours. NET METs are MET − 1 so the
 /// resting energy already inside the Mifflin–St Jeor baseline is not
@@ -573,7 +573,7 @@ struct TrainingDayAdjustment: Equatable {
         [
             "No training is logged today, so today's targets are unchanged: about \(whole(baseline.calorieEstimate)) kcal, \(whole(baseline.carbGrams)) g carbohydrate, \(whole(baseline.proteinGrams)) g protein, and \(whole(baseline.fatGrams)) g fat",
             "Nothing was added for a workout",
-            "This baseline is Mifflin–St Jeor rest burn times an uncited activity factor of 1.2"
+            "This baseline is Mifflin–St Jeor rest burn times the standard sedentary activity factor of 1.2"
         ]
     }
 
@@ -581,7 +581,7 @@ struct TrainingDayAdjustment: Equatable {
         [
             "A session was logged today, but no sets were completed, so no training energy was added",
             "Today's targets stay unchanged at the non-exercise baseline: about \(whole(baseline.calorieEstimate)) kcal, \(whole(baseline.carbGrams)) g carbohydrate, \(whole(baseline.proteinGrams)) g protein, and \(whole(baseline.fatGrams)) g fat",
-            "That baseline is Mifflin–St Jeor rest burn times an uncited activity factor of 1.2"
+            "That baseline is Mifflin–St Jeor rest burn times the standard sedentary activity factor of 1.2"
         ]
     }
 
@@ -604,7 +604,7 @@ struct TrainingDayAdjustment: Equatable {
         return [
             opener,
             "Today's targets stay at the non-exercise baseline: about \(whole(baseline.calorieEstimate)) kcal, \(whole(baseline.carbGrams)) g carbohydrate, \(whole(baseline.proteinGrams)) g protein, and \(whole(baseline.fatGrams)) g fat",
-            "That baseline is Mifflin–St Jeor rest burn times an uncited activity factor of 1.2"
+            "That baseline is Mifflin–St Jeor rest burn times the standard sedentary activity factor of 1.2"
         ]
     }
 

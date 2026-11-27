@@ -30,12 +30,12 @@ final class MacroTargetCalculatorTests: XCTestCase {
         }
     }
 
-    func testWeeklyActivityBandsStayTheUncitedPlaceholders() {
+    func testWeeklyActivityBandsUseStandardFactors() {
         XCTAssertEqual(MacroTargetCalculator.activityMultiplier(trainingFrequencyPerWeek: 0), 1.2)
         XCTAssertEqual(MacroTargetCalculator.activityMultiplier(trainingFrequencyPerWeek: 3), 1.375)
         XCTAssertEqual(MacroTargetCalculator.activityMultiplier(trainingFrequencyPerWeek: 5), 1.55)
         XCTAssertEqual(MacroTargetCalculator.activityMultiplier(trainingFrequencyPerWeek: 6), 1.725)
-        XCTAssertEqual(MacroTargetCalculator.nonExerciseActivityMultiplierPlaceholder, 1.2)
+        XCTAssertEqual(MacroTargetCalculator.sedentaryActivityMultiplier, 1.2)
     }
 
     func testNonExerciseBaselineIgnoresTrainingFrequency() {

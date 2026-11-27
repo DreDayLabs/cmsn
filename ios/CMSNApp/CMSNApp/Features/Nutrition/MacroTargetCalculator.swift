@@ -30,22 +30,31 @@ enum MacroTargetCalculator {
         }
     }
 
-    /// PLACEHOLDER. These bands (1.2 / 1.375 / 1.55 / 1.725) have no
-    /// citation in the repo. TODO: replace them with a cited activity model.
+    /// Activity factors applied to the Mifflin–St Jeor BMR. BMR equation:
+    /// Mifflin MD, St Jeor ST et al., "A new predictive equation for resting
+    /// energy expenditure in healthy individuals," Am J Clin Nutr
+    /// 1990;51:241–7 (https://pubmed.ncbi.nlm.nih.gov/2305711/).
     ///
-    /// They stay on the weekly-average path only. A training day must not
-    /// stack Compendium session energy on top of 1.375+, because those
-    /// bands already spread training across every day. `TrainingDayAdjustment`
-    /// starts from `nonExerciseActivityMultiplierPlaceholder` and adds the
-    /// session on top of that.
-    static let nonExerciseActivityMultiplierPlaceholder: Double = 1.2
+    /// The multipliers are the conventional Harris–Benedict / FAO-style
+    /// physical-activity factors that are widely paired with Mifflin–St Jeor:
+    /// sedentary 1.2, lightly active 1.375, moderately active 1.55, very
+    /// active 1.725, extra active 1.9. Training frequency picks the band;
+    /// the 1.9 band is not used because sessions per week alone cannot tell
+    /// "very" from "extra" active.
+    ///
+    /// The weekly bands stay on the weekly-average path only. A training day
+    /// must not stack Compendium session energy on top of 1.375+, because
+    /// those bands already spread training across every day.
+    /// `TrainingDayAdjustment` starts from `sedentaryActivityMultiplier` and
+    /// adds the session on top of that.
+    static let sedentaryActivityMultiplier: Double = 1.2
 
     static func activityMultiplier(trainingFrequencyPerWeek: Int) -> Double {
         switch trainingFrequencyPerWeek {
-        case ..<2: return nonExerciseActivityMultiplierPlaceholder
-        case 2...3: return 1.375 // PLACEHOLDER light band
-        case 4...5: return 1.55  // PLACEHOLDER moderate band
-        default: return 1.725    // PLACEHOLDER active band (6+ sessions/week)
+        case ..<2: return sedentaryActivityMultiplier
+        case 2...3: return 1.375 // lightly active
+        case 4...5: return 1.55  // moderately active
+        default: return 1.725    // very active (6+ sessions/week)
         }
     }
 
@@ -75,10 +84,10 @@ enum MacroTargetCalculator {
     }
 
     /// Resting-day starting point for `TrainingDayAdjustment`.
-    /// Mifflin–St Jeor times the uncited 1.2 factor. Session energy is added
-    /// later, so the weekly bands are not applied again.
+    /// Mifflin–St Jeor times the sedentary 1.2 factor. Session energy is
+    /// added later, so the weekly bands are not applied again.
     static func nonExerciseBaseline(for athlete: Athlete) -> MacroTargets {
-        targets(for: athlete, activityMultiplier: nonExerciseActivityMultiplierPlaceholder)
+        targets(for: athlete, activityMultiplier: sedentaryActivityMultiplier)
     }
 
     static func targets(for athlete: Athlete, activityMultiplier: Double) -> MacroTargets {

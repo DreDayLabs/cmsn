@@ -124,9 +124,6 @@ enum CMSNVideo {
     static let welcomeName = "welcome-loop"
     static let welcomeExtension = "mp4"
     static let welcomePoster = "welcome-loop-poster"
-    /// Higgsfield master under `media/higgsfield/videos/`. Not bundled.
-    /// `welcome-loop.mp4` is the muted fast-start remux of this file.
-    static let welcomeSourceFileName = "hf_20260824_012218_31083458-b706-4164-b252-fa991253c09a.mp4"
 }
 
 /// Scrim used on the welcome film so the wordmark stays readable and the
@@ -140,10 +137,8 @@ enum CMSNWelcomeFilm {
     ]
 }
 
-/// One emblem loop per main surface. The masters are the 27 Aug 2026
-/// Seedance loops in `media/higgsfield/videos/`; the bundle files are
-/// fast-start remuxes of those masters. No page-to-video document exists
-/// in the repo, so each surface takes the emblem whose movement fits it.
+/// One emblem loop per main surface, played from the bundle by
+/// `resourceName`. Each surface takes the emblem whose movement fits it.
 enum CMSNPageClip: String, CaseIterable {
     case today
     case run
@@ -168,26 +163,6 @@ enum CMSNPageClip: String, CaseIterable {
     var resourceExtension: String { "mp4" }
 
     var posterAssetName: String { resourceName + "-poster" }
-
-    /// Higgsfield filename under `media/higgsfield/videos/`. Not bundled.
-    var sourceFileName: String {
-        switch self {
-        case .today:
-            return "hf_20260827_154002_e6b78ec9-327b-4e84-92b6-3385038e355b.mp4"
-        case .run:
-            return "hf_20260827_154001_bd4d0fad-7285-41ce-a916-28fbb69f5d1f.mp4"
-        case .nutrition:
-            return "hf_20260827_160041_0890250b-a672-47e6-89a7-e80af5fe5727.mp4"
-        case .score:
-            return "hf_20260827_154001_15dff1dc-ad65-4394-bcb7-7522fc57c1b7.mp4"
-        case .library:
-            return "hf_20260827_154001_5c8331b0-e55f-4cb8-a9ec-d3fe75a27072.mp4"
-        case .settings:
-            return "hf_20260827_154001_d3165081-70f8-4ea1-a875-9979ff9d74ab.mp4"
-        case .mealBuilder:
-            return "hf_20260827_154001_997ef16c-ae01-4429-80b0-2e42442db87d.mp4"
-        }
-    }
 }
 
 /// Full-bleed muted film. Plays only while `isActive` is true, the scene

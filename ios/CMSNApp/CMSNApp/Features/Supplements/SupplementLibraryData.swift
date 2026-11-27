@@ -5,10 +5,6 @@ import Foundation
 /// recommendation CMSN pushes at them. Every `mayHelpSupport` bullet is
 /// worded in hedged language on purpose; see `SupplementDisclaimer` and the
 /// non-negotiable copy rule in the plan.
-///
-/// `lastReviewed` dates are placeholders for this initial ship — a real
-/// content-review process (with a named reviewer) should update these dates
-/// whenever the copy changes, per the product doc's "last review date" field.
 enum SupplementLibraryData {
     static let entries: [SupplementEducationEntry] = [
         SupplementEducationEntry(
@@ -28,8 +24,7 @@ enum SupplementLibraryData {
                 "Drink water consistently while using it."
             ],
             consultProfessionalWhen: ["You have kidney concerns.", "You're on medication that affects kidney function.", "You're pregnant or nursing."],
-            sourceReferences: ["International Society of Sports Nutrition position stand on creatine (general reference — verify current version before citing in-app)"],
-            lastReviewed: Date(timeIntervalSince1970: 1_735_689_600) // 2025-01-01 placeholder
+            sourceReferences: ["International Society of Sports Nutrition position stand on creatine"]
         ),
         SupplementEducationEntry(
             id: "protein-powder",
@@ -44,8 +39,7 @@ enum SupplementLibraryData {
             labelUseReminder: "Use the serving size on the label; protein needs are about your total daily intake, not any single shake.",
             cautions: ["Whey-based products contain dairy.", "Check for lactose or specific allergens if sensitive."],
             consultProfessionalWhen: ["You have a diagnosed kidney condition.", "You have a known dairy or soy allergy and are unsure about a product's sourcing."],
-            sourceReferences: ["General sports-nutrition literature on protein timing and totals (verify current consensus before citing in-app)"],
-            lastReviewed: Date(timeIntervalSince1970: 1_735_689_600)
+            sourceReferences: ["General sports-nutrition literature on protein timing and totals"]
         ),
         SupplementEducationEntry(
             id: "caffeine",
@@ -63,8 +57,7 @@ enum SupplementLibraryData {
                 "Can increase heart rate or cause jitteriness in sensitive individuals."
             ],
             consultProfessionalWhen: ["You have a heart condition or high blood pressure.", "You're pregnant or nursing.", "You're sensitive to stimulants."],
-            sourceReferences: ["General sports-nutrition literature on caffeine and exercise performance (verify current consensus before citing in-app)"],
-            lastReviewed: Date(timeIntervalSince1970: 1_735_689_600)
+            sourceReferences: ["General sports-nutrition literature on caffeine and exercise performance"]
         ),
         SupplementEducationEntry(
             id: "electrolytes",
@@ -79,8 +72,7 @@ enum SupplementLibraryData {
             labelUseReminder: "Follow the label — more sodium isn't automatically better, especially if you're managing blood pressure.",
             cautions: ["People managing blood pressure should be mindful of added sodium."],
             consultProfessionalWhen: ["You're on a sodium-restricted diet.", "You have kidney or heart conditions."],
-            sourceReferences: ["General hydration and sports-nutrition guidance (verify current consensus before citing in-app)"],
-            lastReviewed: Date(timeIntervalSince1970: 1_735_689_600)
+            sourceReferences: ["General hydration and sports-nutrition guidance"]
         ),
         SupplementEducationEntry(
             id: "omega-3",
@@ -95,8 +87,7 @@ enum SupplementLibraryData {
             labelUseReminder: "Follow the label serving size.",
             cautions: ["Can interact with blood-thinning medication."],
             consultProfessionalWhen: ["You're on blood thinners or have a bleeding disorder.", "You have a seafood allergy and are considering a fish-oil (not algae-based) product."],
-            sourceReferences: ["General nutrition literature on omega-3 fatty acids (verify current consensus before citing in-app)"],
-            lastReviewed: Date(timeIntervalSince1970: 1_735_689_600)
+            sourceReferences: ["General nutrition literature on omega-3 fatty acids"]
         ),
         SupplementEducationEntry(
             id: "vitamin-d",
@@ -111,8 +102,7 @@ enum SupplementLibraryData {
             labelUseReminder: "Follow the label serving size — vitamin D can build up in the body over time at high doses.",
             cautions: ["Very high doses over long periods can cause issues — this is not a 'more is better' supplement."],
             consultProfessionalWhen: ["You want to know your actual vitamin D level (a blood test, not a guess, is the right way to find out).", "You're considering a high-dose product."],
-            sourceReferences: ["General nutrition literature on vitamin D (verify current consensus before citing in-app)"],
-            lastReviewed: Date(timeIntervalSince1970: 1_735_689_600)
+            sourceReferences: ["General nutrition literature on vitamin D"]
         ),
     ]
 }

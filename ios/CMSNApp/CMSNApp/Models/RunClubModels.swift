@@ -1,9 +1,10 @@
 import Foundation
 import SwiftData
 
-/// Phase 2 hold space. These models ship empty. No screen creates them,
-/// and `RunClubNavigationSlot.isPresented` stays false. The relationships
-/// are real so a later club UI does not need another migration.
+/// Club tables that are part of the V4 SwiftData schema
+/// (`CMSNSchemaV4`). No screen in this build reads or writes them. They
+/// stay in the schema because removing a model from a shipped schema
+/// needs its own migration stage.
 
 @Model
 final class RunClub {

@@ -33,7 +33,6 @@ struct SupplementEducationEntry: Codable, Identifiable, Hashable {
     var cautions: [String]
     var consultProfessionalWhen: [String]
     var sourceReferences: [String]
-    var lastReviewed: Date
 }
 
 enum SupplementDisclaimer {

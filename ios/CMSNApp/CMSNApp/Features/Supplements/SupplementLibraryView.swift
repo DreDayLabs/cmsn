@@ -212,10 +212,6 @@ private struct SupplementDetailView: View {
                     section(title: "Consult A Professional If", lines: entry.consultProfessionalWhen)
                     section(title: "Sources", lines: entry.sourceReferences)
 
-                    Text("Last reviewed \(entry.lastReviewed.formatted(date: .abbreviated, time: .omitted))")
-                        .font(CMSNTypography.caption())
-                        .foregroundStyle(CMSNColor.Semantic.textSecondary)
-
                     Divider().overlay(CMSNColor.Semantic.divider)
 
                     Text(SupplementDisclaimer.footer)
