@@ -14,17 +14,15 @@ enum AppTab: Hashable {
 }
 
 /// App-wide, cross-screen state: the one active program, the calendar
-/// service, the suggestion engine, and the StoreKit manager. Screens read
-/// this via `@Environment` rather than each constructing their own copy of
-/// shared services — in particular, `CalendarSplitService` and
-/// `StoreKitManager` hold real system state (EventKit auth, StoreKit
-/// listeners) that must not be duplicated per-view.
+/// service, and the suggestion engine. Screens read this via
+/// `@Environment` rather than each constructing their own copy of shared
+/// services — in particular, `CalendarSplitService` holds real system
+/// state (EventKit auth) that must not be duplicated per-view.
 @MainActor
 @Observable
 final class AppState {
     let modelContainer: ModelContainer
     let calendarService: CalendarSplitService
-    let storeKitManager: StoreKitManager
     let suggestionEngine: SuggestionEngine
 
     /// The active training program. V0 ships two seed programs and lets the
@@ -44,7 +42,6 @@ final class AppState {
     init(modelContainer: ModelContainer, activeProgram: TrainingProgram = SeedData.pushPullLegs) {
         self.modelContainer = modelContainer
         self.calendarService = CalendarSplitService()
-        self.storeKitManager = StoreKitManager()
         self.suggestionEngine = RuleBasedSuggestionEngine()
         self.activeProgram = activeProgram
         self.runSession = RunSessionController()

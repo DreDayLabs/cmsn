@@ -2,16 +2,14 @@ import XCTest
 
 /// Drives a fresh install through first-run into the main surfaces and
 /// attaches a full-screen shot of each: Today, the workout session, the
-/// session summary, Nutrition, Score, Workouts/Library, Settings, the
-/// CMSN+ paywall, Run, and Build-a-Meal. This is a capture harness, not a
+/// session summary, Nutrition, Score, Workouts/Library, Settings, Run,
+/// and Build-a-Meal. This is a capture harness, not a
 /// product behavior test — it does not seed data.
 /// The welcome shot is taken after the splash so the looping workout
 /// video is on screen.
 ///
 /// Launch passes `-CMSNResetFirstRun` (see `CMSNModelContainerFactory`).
-/// After the main captures, the app relaunches with
-/// `-CMSNScreenshotSubscribed` (see `StoreKitManager`) and writes
-/// `settings-subscribed.png`. App videos ship in the target, not Git LFS.
+/// App videos ship in the target, not Git LFS.
 /// A simulator that already finished onboarding would open on Today, and
 /// the welcome CTA would never exist. The splash also covers that CTA
 /// for 3.8s, so the shot of the film is taken before the button is required.
@@ -165,13 +163,6 @@ final class CMSNScreenSmokeTests: XCTestCase {
         )
         capture("settings")
 
-        // Same fresh-install launch (`-CMSNResetFirstRun` is unchanged).
-        // Settings → CMSN+ is the existing paywall path. The shot has to
-        // show the locked display prices: Monthly $9.99 and Annual $59.99.
-        openCMSNPlus()
-        capturePaywall()
-        tap("Close")
-
         openTab("Run")
         XCTAssertTrue(
             waitForAny(timeout: 15) {
@@ -191,194 +182,6 @@ final class CMSNScreenSmokeTests: XCTestCase {
             "Build-a-Meal never appeared. \(app.debugDescription)"
         )
         capture("meal-builder")
-        captureSubscribedSettings()
-    }
-
-    /// Second launch of the same install. The store from the first launch
-    /// stays; the screenshot argument only flips the CMSN+ row to Active.
-    private func captureSubscribedSettings() {
-        app.terminate()
-        app.launchArguments.removeAll { $0 == "-CMSNResetFirstRun" }
-        if !app.launchArguments.contains("-CMSNScreenshotSubscribed") {
-            app.launchArguments.append("-CMSNScreenshotSubscribed")
-        }
-        launchApp()
-        dismissSystemPrompts(for: 6)
-        XCTAssertTrue(
-            waitForAny(timeout: 30) {
-                self.app.tabBars.buttons["Today"].exists
-                    || self.app.tabBars.buttons["Settings"].exists
-                    || self.app.buttons["today.primaryAction"].exists
-                    || self.app.staticTexts["Prepare · Perform · Prove"].exists
-            },
-            "Subscribed relaunch did not reach the main app. \(app.debugDescription)"
-        )
-        openTab("Settings")
-        let plus = app.buttons["settings.cmsnPlus"]
-        let status = app.staticTexts["settings.cmsnPlus.status"]
-        XCTAssertTrue(
-            plus.waitForExistence(timeout: 20),
-            "CMSN+ row missing on the subscribed Settings shot. \(app.debugDescription)"
-        )
-        let deadline = Date().addingTimeInterval(12)
-        while Date() < deadline {
-            if isFullyOnScreen(plus) { break }
-            app.swipeUp()
-            RunLoop.current.run(until: Date().addingTimeInterval(0.35))
-        }
-        let value = plus.value as? String
-        let statusLabel = status.exists ? status.label : ""
-        let showsActive = value == "Active"
-            || statusLabel == "Active"
-            || (plus.label.contains("Active") && !plus.label.contains("Not active"))
-        XCTAssertTrue(
-            showsActive,
-            "Settings should show CMSN+ active. label=\"\(plus.label)\" value=\"\(value ?? "nil")\" status=\"\(statusLabel)\"."
-        )
-        capture("settings-subscribed")
-    }
-
-    /// Settings → CMSN+. The row's visible title stays "CMSN+".
-    private func openCMSNPlus() {
-        let identified = app.buttons["settings.cmsnPlus"]
-        let deadline = Date().addingTimeInterval(20)
-        nudgeForInterruptionMonitor()
-        while Date() < deadline {
-            dismissSystemPrompts(for: 0)
-            if identified.exists, identified.isHittable {
-                identified.tap()
-                return
-            }
-            let query = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "CMSN+"))
-            for index in 0..<query.count {
-                let button = query.element(boundBy: index)
-                if button.exists, button.isHittable {
-                    button.tap()
-                    return
-                }
-            }
-            app.swipeUp()
-        }
-        XCTFail("Could not open CMSN+. \(app.debugDescription)")
-    }
-
-    /// Waits for both plan rows, scrolls until the locked prices and the
-    /// subscription disclosure share the frame, then records `paywall.png`.
-    /// Prices are the button labels (`Monthly, $9.99` / `Annual, $59.99`),
-    /// which use the same string the row draws.
-    private func capturePaywall() {
-        let monthly = app.buttons["paywall.monthly"]
-        let annual = app.buttons["paywall.annual"]
-        let disclosure = app.staticTexts["paywall.disclosure"]
-        let trial = app.staticTexts["paywall.trial"]
-        XCTAssertTrue(
-            waitForAny(timeout: 15) {
-                monthly.exists && annual.exists && disclosure.exists && trial.exists
-                    && (self.paywallLink("paywall.terms").exists && self.paywallLink("paywall.privacy").exists)
-            },
-            "CMSN+ paywall never appeared. \(app.debugDescription)"
-        )
-        let deadline = Date().addingTimeInterval(12)
-        while Date() < deadline {
-            let terms = paywallLink("paywall.terms")
-            let privacy = paywallLink("paywall.privacy")
-            if isFullyOnScreen(monthly)
-                && paywallLegalIsOnScreen(annual: annual, trial: trial, disclosure: disclosure, terms: terms, privacy: privacy) {
-                break
-            }
-            // Another drag would push the $9.99 row off the top of paywall.png.
-            if monthly.frame.height > 1, monthly.frame.minY < 24 {
-                break
-            }
-            nudgePaywallUp()
-            RunLoop.current.run(until: Date().addingTimeInterval(0.35))
-        }
-        let terms = paywallLink("paywall.terms")
-        let privacy = paywallLink("paywall.privacy")
-        capture("paywall")
-        XCTAssertTrue(
-            monthly.label.contains("$9.99"),
-            "Monthly price label was \"\(monthly.label)\". The locked display price is $9.99."
-        )
-        XCTAssertTrue(
-            annual.label.contains("$59.99"),
-            "Annual price label was \"\(annual.label)\". The locked display price is $59.99."
-        )
-        XCTAssertTrue(
-            isFullyOnScreen(monthly) && isFullyOnScreen(annual),
-            "Prices were not both on screen for paywall.png. monthly=\(monthly.frame) annual=\(annual.frame)"
-        )
-        XCTAssertTrue(
-            trial.label.contains("7-day free trial"),
-            "Trial line was \"\(trial.label)\"."
-        )
-        XCTAssertTrue(
-            disclosure.label.contains("auto-renewing subscription"),
-            "Subscription disclosure was \"\(disclosure.label)\"."
-        )
-        XCTAssertTrue(
-            disclosure.label.contains("Subscriptions"),
-            "Cancel path missing from \"\(disclosure.label)\"."
-        )
-        XCTAssertFalse(
-            app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Nothing is billed")).firstMatch.exists,
-            "Pre-launch billing disclaimer is still on the paywall. \(app.debugDescription)"
-        )
-        XCTAssertTrue(terms.exists, "Terms of Use link missing. \(app.debugDescription)")
-        XCTAssertTrue(privacy.exists, "Privacy Policy link missing. \(app.debugDescription)")
-        XCTAssertEqual(
-            terms.value as? String,
-            "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/",
-            "Terms link was \"\(terms.value ?? "nil")\"."
-        )
-        XCTAssertEqual(
-            privacy.value as? String,
-            "https://earnyourcmsn.com/privacy",
-            "Privacy link was \"\(privacy.value ?? "nil")\"."
-        )
-        XCTAssertTrue(
-            isFullyOnScreen(disclosure) && isFullyOnScreen(terms) && isFullyOnScreen(privacy),
-            "Subscription terms were not fully on screen for paywall.png. disclosure=\(disclosure.frame) terms=\(terms.frame) privacy=\(privacy.frame)"
-        )
-    }
-
-    private func paywallLegalIsOnScreen(
-        annual: XCUIElement,
-        trial: XCUIElement,
-        disclosure: XCUIElement,
-        terms: XCUIElement,
-        privacy: XCUIElement
-    ) -> Bool {
-        isFullyOnScreen(annual)
-            && isFullyOnScreen(trial)
-            && isFullyOnScreen(disclosure)
-            && isFullyOnScreen(terms)
-            && isFullyOnScreen(privacy)
-    }
-
-    /// A short drag. A full swipe can push the $9.99 row off before the
-    /// terms line is in frame.
-    private func nudgePaywallUp() {
-        let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72))
-        let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.58))
-        start.press(forDuration: 0.05, thenDragTo: end)
-    }
-
-    /// SwiftUI `Link` is a link on current iOS and a button on some earlier
-    /// accessibility trees. Either identifier is the paywall footer link.
-    /// Re-query each time; resolving before the sheet exists sticks the
-    /// lookup on an empty button query.
-    private func paywallLink(_ identifier: String) -> XCUIElement {
-        let link = app.links[identifier]
-        if link.exists { return link }
-        let button = app.buttons[identifier]
-        if button.exists { return button }
-        return link
-    }
-
-    private func isFullyOnScreen(_ element: XCUIElement) -> Bool {
-        guard element.exists, element.frame.width > 1, element.frame.height > 1 else { return false }
-        return element.frame.minY >= 0 && element.frame.maxY <= app.frame.maxY + 1
     }
 
     /// These strings were visible slot labels on the media, not product copy.

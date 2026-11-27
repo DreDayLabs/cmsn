@@ -2,36 +2,22 @@ import Foundation
 import StoreKit
 import Observation
 
-/// Product identifiers — placeholders until real App Store Connect
-/// products exist. Locked prices, confirmed in Family Meeting:
-/// $9.99/mo and $59.99/yr. The 7-day free trial is configured in App
-/// Store Connect / the local `.storekit` file, not in Swift.
+/// CMSN+ product identifiers. They match `Resources/Configuration.storekit`
+/// for local StoreKit testing. Price and any introductory offer come from
+/// the loaded `Product`, never from Swift.
 enum CMSNProductID {
     static let monthly = "com.earnyourcmsn.app.plus.monthly"
     static let annual = "com.earnyourcmsn.app.plus.annual"
     static let all: [String] = [monthly, annual]
 }
 
-/// Prices drawn on the paywall. These are display strings, not App Store
-/// Connect products. Both prices are locked: $9.99 a month and $59.99 a year.
-enum CMSNPlusDisplayPrice {
-    static let monthly = "$9.99"
-    static let annual = "$59.99"
-
-    /// StoreKit's localized price wins once a product is actually loaded.
-    /// Until then the paywall shows the configured display string.
-    static func resolve(storePrice: String?, fallback: String) -> String {
-        guard let storePrice else { return fallback }
-        let trimmed = storePrice.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? fallback : trimmed
-    }
-}
-
-/// V0's StoreKit 2 scaffolding: local product loading, purchase, restore,
-/// and entitlement state — wired against `Resources/Configuration.storekit`
-/// for local testing. The full CMSN+ feature set this gates (unlimited
-/// video, Watch app, cloud sync) is V1 scope; this file only needs to prove
-/// the plumbing works end-to-end.
+/// StoreKit 2 product loading, purchase, restore, and entitlement state,
+/// covered by `StoreKitManagerTests` and `StoreKitPurchaseFlowTests`
+/// against `Resources/Configuration.storekit`.
+///
+/// Build 7 ships with no in-app purchase: `AppState` does not create this
+/// manager and no screen offers a purchase. It stays compiled and tested so
+/// a later version can add CMSN+ with a paywall that gates a real feature.
 @Observable
 @MainActor
 final class StoreKitManager {
@@ -160,9 +146,9 @@ final class StoreKitManager {
         }
     }
 
-    /// Walks current entitlements to decide whether CMSN+ is active. This
-    /// is the single source of truth every feature-gate should read from
-    /// (`appState.storeKitManager.isSubscribed`) rather than re-deriving it.
+    /// Walks current entitlements to decide whether CMSN+ is active. Any
+    /// future feature gate should read `isSubscribed` rather than
+    /// re-deriving it.
     func refreshEntitlements() async {
         if Self.prefersSubscribedScreenshot() {
             isSubscribed = true

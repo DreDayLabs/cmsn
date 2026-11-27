@@ -2,16 +2,16 @@ import SwiftUI
 import SwiftData
 
 /// Settings, structured around what App Store review expects to find:
-/// who you are, your subscription, your data rights (partial export and
-/// erase), and the legal/support pages. The app is local-first — there is
-/// no login because there is no account; "Delete Everything" is the
-/// offboarding once the save succeeds, returning the app to a fresh start.
+/// who you are, your data rights (partial export and erase), and the
+/// legal/support pages. This build has no in-app purchase. The app is
+/// local-first — there is no login because there is no account; "Delete
+/// Everything" is the offboarding once the save succeeds, returning the
+/// app to a fresh start.
 struct SettingsView: View {
     let athlete: Athlete
     @Environment(AppState.self) private var appState
     @Environment(\.modelContext) private var modelContext
 
-    @State private var showingPaywall = false
     @State private var editingName = false
     @State private var nameDraft = ""
     @State private var exportURL: URL?
@@ -19,20 +19,18 @@ struct SettingsView: View {
     @State private var confirmingErase = false
     @State private var deleteFailed = false
     @State private var calendarSaveFailed = false
-    @State private var restoring = false
 
     var body: some View {
         NavigationStack {
             ZStack {
                 CMSNPageVideoBackground(
                     clip: .settings,
-                    isActive: appState.selectedTab == .settings && !showingPaywall
+                    isActive: appState.selectedTab == .settings
                 )
                 ScrollView {
                     VStack(alignment: .leading, spacing: 28) {
                         header
                         accountSection
-                        membershipSection
                         dataSection
                         aboutSection
                         footer
@@ -41,7 +39,6 @@ struct SettingsView: View {
                 }
                 .scrollContentBackground(.hidden)
             }
-            .sheet(isPresented: $showingPaywall) { PaywallView() }
             .confirmationDialog(
                 "Delete everything?",
                 isPresented: $confirmingErase,
@@ -104,41 +101,6 @@ struct SettingsView: View {
                 settingsRow("Equipment", value: athlete.equipmentProfile.displayName)
                 divider
                 settingsRow("Goals", value: athlete.goalTypes.filter(\.isOfferedInProfile).map(\.displayName).filter { !$0.isEmpty }.joined(separator: ", "))
-            }
-            .cmsnCard()
-        }
-    }
-
-    // MARK: Membership
-
-    private var membershipSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            EyebrowLabel(text: "Membership")
-            VStack(spacing: 0) {
-                settingsRow(
-                    "CMSN+",
-                    value: appState.storeKitManager.isSubscribed ? "Active" : "Not active",
-                    showsChevron: true,
-                    identifier: "settings.cmsnPlus",
-                    valueIdentifier: "settings.cmsnPlus.status"
-                ) { showingPaywall = true }
-                divider
-                settingsRow("Restore Purchases", value: restoring ? "Restoring…" : "") {
-                    guard !restoring else { return }
-                    restoring = true
-                    Task {
-                        await appState.storeKitManager.restorePurchases()
-                        restoring = false
-                    }
-                }
-                divider
-                settingsRow("Manage Subscription", value: "", showsChevron: true) {
-                    // Apple's own management UI — cancellations must go
-                    // through Apple, never through us.
-                    if let url = URL(string: "https://apps.apple.com/account/subscriptions") {
-                        UIApplication.shared.open(url)
-                    }
-                }
             }
             .cmsnCard()
         }

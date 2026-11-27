@@ -125,7 +125,6 @@
 		BE8BDE3F7659F5AD3D804413 /* Athlete.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83066BD0841F9A56750C8555 /* Athlete.swift */; };
 		C20B7C68F595D009D308AE44 /* SubstitutionPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 281308B5D77AAF3156C08473 /* SubstitutionPicker.swift */; };
 		C3924E848A6CA3E17B7428C1 /* Exercise.swift in Sources */ = {isa = PBXBuildFile; fileRef = 77BDA1187B90C01DAA334F2B /* Exercise.swift */; };
-		C4A40C73BD4A3DC4856D3E48 /* PaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD09D5FA5211652660222E92 /* PaywallView.swift */; };
 		C597BC8A32BF05E41E08B4BF /* today-loop.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = E40F53142CF734DE96823FCF /* today-loop.mp4 */; };
 		C625240BECFC38C660127D93 /* CMSNScreenSmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CDB5064ED68BE8353ABA2093 /* CMSNScreenSmokeTests.swift */; };
 		C666996768609946D79A4DA0 /* StoreKitManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F54A217F272968FB9C1E6547 /* StoreKitManagerTests.swift */; };
@@ -350,7 +349,6 @@
 		FB8F56E2C30BEC261D5771C1 /* JoinCrewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JoinCrewView.swift; sourceTree = "<group>"; };
 		FBE34D2CE67E956FEF17A4A4 /* RunClubModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunClubModels.swift; sourceTree = "<group>"; };
 		FC409D94ED244DA2AC6D5BE7 /* ReturnStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReturnStateView.swift; sourceTree = "<group>"; };
-		FD09D5FA5211652660222E92 /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
 		FE0789D4A258F51440292B0E /* ProgramResolverTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgramResolverTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -532,7 +530,6 @@
 		84F51370FD0F1AF50902AAD8 /* Subscription */ = {
 			isa = PBXGroup;
 			children = (
-				FD09D5FA5211652660222E92 /* PaywallView.swift */,
 				A2B5AE6E8E66FB17C8BB39B3 /* StoreKitManager.swift */,
 			);
 			path = Subscription;
@@ -976,7 +973,6 @@
 				10F17F4772CBBEAB14CE6CCD /* OnboardingNarrativeView.swift in Sources */,
 				35BBFBC33558711E47DF3679 /* OpenFoodFactsService.swift in Sources */,
 				270DC6C215B792D6EC07CFE3 /* PaceRouteMap.swift in Sources */,
-				C4A40C73BD4A3DC4856D3E48 /* PaywallView.swift in Sources */,
 				54EE86953EA478EB25122D77 /* PhotoBackground.swift in Sources */,
 				38F3B948F1FBEA173C5456B4 /* ProgramResolver.swift in Sources */,
 				F670A3639F98CE495E9C2A35 /* QuickPathActions.swift in Sources */,

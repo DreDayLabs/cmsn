@@ -56,10 +56,6 @@ struct SupportPageView: View {
             )
             LegalSection(heading: "Your Data", text: LegalCopy.yourData)
             LegalSection(
-                heading: "Subscriptions",
-                text: "CMSN+ billing is managed by Apple. To change or cancel, open iPhone Settings → your name → Subscriptions. Refunds are requested through Apple at reportaproblem.apple.com."
-            )
-            LegalSection(
                 heading: "A Note On Health",
                 text: "CMSN is a training log and education tool, not medical advice. Talk to a professional before changing your training, diet, or supplements — especially with an injury or health condition."
             )

@@ -52,6 +52,10 @@ In Xcode:
 
 ## Local subscription testing
 
+Build 7 ships free: no screen offers a purchase and `AppState` does not
+create `StoreKitManager`. The StoreKit code and its tests stay for a later
+version. See `docs/APP-STORE-REVIEW-NOTES.md` at the repository root.
+
 `CMSNApp/Resources/Configuration.storekit` is a local StoreKit test
 configuration with the CMSN+ monthly ($9.99) and annual ($59.99) products
 and a 7-day free introductory trial (`P1W`, one free period). The product
@@ -126,9 +130,8 @@ list these eight names: `testLocalStoreKitFileMatchesLockedProducts`,
 `testFailedPurchaseShowsCleanErrorWithoutStuckPurchasing`,
 `testCancelledPurchaseShowsCleanErrorWithoutStuckPurchasing`.
 
-The CMSNScreenshots harness still passes `-CMSNResetFirstRun`. After the
-main captures it relaunches with `-CMSNScreenshotSubscribed` (Debug only)
-and writes `settings-subscribed.png` with the CMSN+ row Active. The page
+The CMSNScreenshots harness still passes `-CMSNResetFirstRun`. It no
+longer captures a paywall or a subscribed Settings screen. The page
 videos are in the app target, not Git LFS. A fresh clone of the repository
 still needs `GIT_LFS_SKIP_SMUDGE=1`, because the LFS quota blocks smudge of
 `media/higgsfield` and `public/videos`. Screenshots captured before

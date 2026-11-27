@@ -2,7 +2,7 @@ import StoreKit
 import XCTest
 @testable import CMSNApp
 
-/// Product IDs, locked display prices, and the screenshot launch argument.
+/// Product IDs, purchase error copy, and the screenshot launch argument.
 /// Live buy / restore / expire / cancel runs in `StoreKitPurchaseFlowTests`
 /// against `Configuration.storekit`.
 @MainActor
@@ -13,23 +13,6 @@ final class StoreKitManagerTests: XCTestCase {
 
     func testAllProductIdentifiersListsBothProducts() {
         XCTAssertEqual(Set(CMSNProductID.all), Set([CMSNProductID.monthly, CMSNProductID.annual]))
-    }
-
-    func testPaywallDisplayPrices() {
-        XCTAssertEqual(CMSNPlusDisplayPrice.monthly, "$9.99")
-        XCTAssertEqual(CMSNPlusDisplayPrice.annual, "$59.99")
-        XCTAssertEqual(
-            CMSNPlusDisplayPrice.resolve(storePrice: nil, fallback: CMSNPlusDisplayPrice.monthly),
-            "$9.99"
-        )
-        XCTAssertEqual(
-            CMSNPlusDisplayPrice.resolve(storePrice: "  ", fallback: CMSNPlusDisplayPrice.annual),
-            "$59.99"
-        )
-        XCTAssertEqual(
-            CMSNPlusDisplayPrice.resolve(storePrice: "$9.99", fallback: CMSNPlusDisplayPrice.monthly),
-            "$9.99"
-        )
     }
 
     func testScreenshotSubscribedArgument() {
