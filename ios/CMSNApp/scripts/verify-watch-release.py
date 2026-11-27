@@ -15,5 +15,5 @@ icons = primary.get('CFBundleIconFiles') or info.get('CFBundleIconFiles', [])
 assert icons, 'Missing CFBundleIconFiles (ITMS-90391)'
 for icon in icons:
     assert list(bundle.glob(f'{icon}*.png')), f'Missing icon PNG for {icon}'
-assert info['CFBundleVersion'] == '3', 'Expected fixed release build 3'
+assert info['CFBundleVersion'] == '7', 'Expected release build 7'
 print(f"PASS: {len(icons)} icon entries with bundled PNGs; WKBackgroundModes preserved; no UIBackgroundModes; version {info['CFBundleShortVersionString']} ({info['CFBundleVersion']})")
