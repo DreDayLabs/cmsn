@@ -209,6 +209,20 @@ enum AccountDataService {
             rollback(context)
             throw error
         }
+        // The erase is committed. Also remove any export file Export My Data
+        // left in the temporary directory, so no copy of the data survives.
+        removeExportFiles()
+    }
+
+    /// Deletes every `cmsn-export-*.json` that `exportJSON` wrote to the
+    /// temporary directory. Best effort: a file that is already gone is fine.
+    static func removeExportFiles() {
+        let fileManager = FileManager.default
+        let directory = fileManager.temporaryDirectory
+        guard let names = try? fileManager.contentsOfDirectory(atPath: directory.path) else { return }
+        for name in names where name.hasPrefix("cmsn-export-") && name.hasSuffix(".json") {
+            try? fileManager.removeItem(at: directory.appendingPathComponent(name))
+        }
     }
 
     /// Stages one `context.delete(_:)` per row. Not `delete(model:)`.

@@ -1,4 +1,6 @@
+import AVFoundation
 import SwiftUI
+import UIKit
 import VisionKit
 
 /// Live barcode scanner backed by VisionKit's `DataScannerViewController`
@@ -13,6 +15,15 @@ struct BarcodeScannerView: View {
 
     private var scannerAvailable: Bool {
         DataScannerViewController.isSupported && DataScannerViewController.isAvailable
+    }
+
+    /// `isAvailable` is also false when the person turned camera access off,
+    /// so check the permission itself before blaming the device.
+    private var cameraAccessOff: Bool {
+        switch AVCaptureDevice.authorizationStatus(for: .video) {
+        case .denied, .restricted: return true
+        default: return false
+        }
     }
 
     var body: some View {
@@ -37,9 +48,23 @@ struct BarcodeScannerView: View {
                         .foregroundStyle(CMSNColor.Semantic.textSecondary)
                 } else {
                     VStack(alignment: .leading, spacing: 14) {
-                        Text("Camera scanning isn't available on this device — enter the barcode number from the label instead.")
-                            .font(CMSNTypography.body())
-                            .foregroundStyle(CMSNColor.Semantic.textPrimary)
+                        if cameraAccessOff {
+                            Text("Camera access is off for CMSN. Turn it on in Settings to scan, or enter the barcode number from the label instead.")
+                                .font(CMSNTypography.body())
+                                .foregroundStyle(CMSNColor.Semantic.textPrimary)
+                                .fixedSize(horizontal: false, vertical: true)
+                            Button("Open Settings") {
+                                if let url = URL(string: UIApplication.openSettingsURLString) {
+                                    UIApplication.shared.open(url)
+                                }
+                            }
+                            .buttonStyle(.cmsnGhost)
+                            .accessibilityHint("Opens iOS Settings so you can allow the camera for CMSN.")
+                        } else {
+                            Text("Camera scanning isn't available on this device — enter the barcode number from the label instead.")
+                                .font(CMSNTypography.body())
+                                .foregroundStyle(CMSNColor.Semantic.textPrimary)
+                        }
                         TextField("e.g. 0016000275270", text: $manualBarcode)
                             .keyboardType(.numberPad)
                             .foregroundStyle(CMSNColor.Semantic.textPrimary)

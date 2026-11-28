@@ -62,10 +62,11 @@ final class CoreLocationRunService: NSObject, RunLocationProviding, CLLocationMa
         switch manager.authorizationStatus {
         case .notDetermined:
             manager.requestWhenInUseAuthorization()
-        case .authorizedWhenInUse:
-            manager.requestAlwaysAuthorization()
-            begin()
-        case .authorizedAlways:
+        case .authorizedWhenInUse, .authorizedAlways:
+            // When-in-use is enough. A run starts in the foreground, and with
+            // the `location` background mode plus allowsBackgroundLocationUpdates
+            // the route keeps recording through a lock or a call. CMSN never
+            // asks for Always.
             begin()
         case .denied, .restricted:
             onDenied?()
@@ -116,7 +117,8 @@ final class CoreLocationRunService: NSObject, RunLocationProviding, CLLocationMa
 
     private func begin() {
         guard wantsUpdates else { return }
-        if wantsBackground, manager.authorizationStatus == .authorizedAlways {
+        let status = manager.authorizationStatus
+        if wantsBackground, status == .authorizedWhenInUse || status == .authorizedAlways {
             manager.allowsBackgroundLocationUpdates = true
             manager.showsBackgroundLocationIndicator = true
         } else {

@@ -16,10 +16,21 @@ struct LiveRunView: View {
                 metrics
                 Spacer(minLength: 12)
                 if let note = session.permissionNote {
-                    Text(note)
-                        .font(CMSNTypography.bodyQuiet())
-                        .foregroundStyle(CMSNColor.Semantic.textSecondary)
-                        .fixedSize(horizontal: false, vertical: true)
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(note)
+                            .font(CMSNTypography.bodyQuiet())
+                            .foregroundStyle(CMSNColor.Semantic.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                        // Both notes (location off, Apple Health off) are fixed
+                        // in iOS Settings, so give the runner a way there.
+                        Button("Open Settings") {
+                            if let url = URL(string: UIApplication.openSettingsURLString) {
+                                UIApplication.shared.open(url)
+                            }
+                        }
+                        .buttonStyle(.cmsnGhost)
+                        .accessibilityHint("Opens iOS Settings so you can allow access for CMSN Performance.")
+                    }
                 }
                 controls
             }

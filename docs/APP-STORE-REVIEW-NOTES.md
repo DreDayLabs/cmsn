@@ -53,14 +53,29 @@ Every one can be denied without blocking the rest of the app.
 | --- | --- | --- |
 | Calendar (full access) | User turns on Today's calendar in Settings | Reads today's event titles to find a workout word (for example "Leg Day") and pick the split. Never creates or edits events. |
 | Camera | User opens the barcode scanner | Reads food barcodes. Nothing is photographed or stored. |
-| Location (when in use, and in background during a run) | User starts a run | Distance, pace, and route during an active run only. Stops when the run ends. |
+| Location (when in use only) | User starts a run | Distance, pace, and route during an active run only. Stops when the run ends. The app never asks for Always access. |
 | Motion | User starts an indoor run | Estimates treadmill distance from steps during that run. |
 | Apple Health (read and write) | User starts or finishes a run | Reads heart rate and existing workouts so a run is not saved twice; writes the finished run. |
 | Bluetooth | User turns on the heart-rate strap option | Connects to a strap during a run only. |
 | Background audio | During a run | Spoken pace and distance cues while the screen is locked. |
 
 The watch app asks for location, motion, and Apple Health for the same
-run-only reasons.
+run-only reasons. It also asks for when-in-use location only.
+
+### Background modes and why
+
+The iPhone app declares three background modes. Each one is used only
+while a run is in progress, and none runs at any other time.
+
+- location: keeps recording the route during an active run when the screen
+  locks or a call comes in. Location is when-in-use only. The run is
+  started in the foreground, and the app sets
+  `allowsBackgroundLocationUpdates` for that run and clears it when the run
+  ends. The blue location indicator shows while it is on.
+- audio: plays the spoken run cues (pace and distance) during a run while
+  the screen is locked.
+- bluetooth-central: keeps the optional heart-rate strap connected during a
+  run. Only used if the runner turns the strap option on.
 
 ### Health and medical disclaimer
 
